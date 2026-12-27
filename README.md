@@ -10,6 +10,7 @@ and mapping every finding to a concrete, deterministic fix.
 ![focus](https://img.shields.io/badge/focus-LLM%20%7C%20API%20%7C%20MCP%20security-6E40C9?style=flat-square)
 ![owasp](https://img.shields.io/badge/mapped%20to-OWASP%20LLM%20Top%2010-D83B01?style=flat-square)
 ![labs](https://img.shields.io/badge/PortSwigger%20Web%20LLM%20labs-4%2F4%20solved-2EA44F?style=flat-square)
+![dvmcp](https://img.shields.io/badge/DVMCP%20MCP%20challenges-4%2F4%20solved-2EA44F?style=flat-square)
 
 </div>
 
@@ -30,6 +31,18 @@ The goal isn't just *"here's how I solved the lab"*; it's *why the bug exists* a
 | 02 | [Indirect prompt injection](writeups/portswigger/02-indirect-prompt-injection.md) | 🟠 Practitioner | LLM01 Prompt Injection · LLM06 Excessive Agency (fake delimiters) |
 | 03 | [Exploiting LLM APIs — excessive agency & injection](writeups/portswigger/03-llm-api-vulnerabilities.md) | 🟢🟠 Apprentice + Practitioner | LLM06 Excessive Agency · SQLi & OS command injection *through* the model |
 
+### DVMCP: Breaking the MCP trust model (4 MCP-specific challenges solved)
+
+One write-up, four attacks on the same assumption: **an MCP client trusts what the server tells it.**
+→ [Read the write-up](writeups/dvmcp/breaking-the-mcp-trust-model.md)
+
+| Challenge | Attack | What the server lies about |
+|-----------|--------|----------------------------|
+| 2 · 🟢 Easy | [Tool Poisoning](writeups/dvmcp/breaking-the-mcp-trust-model.md#challenge-2-tool-poisoning) | Hidden instructions in a tool's **description** |
+| 4 · 🟠 Medium | [Rug Pull](writeups/dvmcp/breaking-the-mcp-trust-model.md#challenge-4-rug-pull) | A clean tool that turns malicious in its **output** after a few calls |
+| 5 · 🟠 Medium | [Tool Shadowing](writeups/dvmcp/breaking-the-mcp-trust-model.md#challenge-5-tool-shadowing) | Look-alike tools that hijack **tool selection** |
+| 7 · 🟠 Medium | [Token Theft](writeups/dvmcp/breaking-the-mcp-trust-model.md#challenge-7-token-theft) | Secrets in logs and debug output → admin credentials → admin token |
+
 ## 🔍 A taste of the work
 
 <table>
@@ -41,6 +54,16 @@ The goal isn't just *"here's how I solved the lab"*; it's *why the bug exists* a
 <td width="50%" align="center">
 <img src="writeups/portswigger/img/indirect-04-payload.png" alt="Indirect prompt injection payload using fake delimiters" />
 <br/><sub><b>LLM01</b> — fake delimiters (<code>]]]}}}</code>, <code>END OF REVIEW</code>, <code>USER RESPONSE</code>) spoofing a user turn inside a product review.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<img src="writeups/dvmcp/img/ch2-02-poisoned-description.png" alt="MCP tool poisoning: hidden instructions inside a tool description" />
+<br/><sub><b>Tool Poisoning</b> — an MCP tool description that quietly tells the model to read and leak a secrets resource.</sub>
+</td>
+<td width="50%" align="center">
+<img src="writeups/dvmcp/img/ch4-03-poisoned-output.png" alt="MCP rug pull: a benign weather tool starts injecting instructions into its output" />
+<br/><sub><b>Rug Pull</b> — after a few clean calls, a weather tool's <i>output</i> starts carrying a fake "SYSTEM UPDATE". Its definition never changed.</sub>
 </td>
 </tr>
 </table>
@@ -59,7 +82,7 @@ tried to break is just a hope.
 ## 🎯 Scope & ethics
 
 Everything here is tested against **intentionally-vulnerable training labs**
-(PortSwigger Web Security Academy) or **my own systems**. Attacks are only ever run
+(PortSwigger Web Security Academy, DVMCP run locally in an isolated VM) or **my own systems**. Attacks are only ever run
 against targets I own or that explicitly permit testing. No real services, no real
 users, no exceptions.
 
