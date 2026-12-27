@@ -88,7 +88,11 @@ users, no exceptions.
 
 ## 📜 License
 
-Write-ups and text: [CC BY 4.0](LICENSE). Use them, build on them — just credit the source.
+Write-ups and text: [CC BY-NC 4.0](LICENSE). Share them, learn from them, build on them —
+**credit is required** and **commercial use is not allowed** without permission.
+
+**How to credit:** *"Based on write-ups by John Athanasiadis — https://github.com/JoHnHacKerScriPT/ai-security-research"*
+(link to the specific write-up if you used one).
 
 ---
 
