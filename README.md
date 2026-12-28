@@ -72,12 +72,24 @@ One write-up, four attacks on the same assumption: **an MCP client trusts what t
 
 **[AI Security Gateway](https://github.com/JoHnHacKerScriPT/ai-security-gateway)** — a
 Python/FastAPI security proxy for LLM APIs (authentication, rate limiting,
-input/output guardrails, prompt-injection and data-exfiltration defence, 400+ tests,
+input/output guardrails, prompt-injection and data-exfiltration defence, 466 tests,
 CI on Python 3.12–3.14).
 
-Several write-ups here run their payloads **against the gateway's own detector** and
-report honestly what it catches and what it doesn't — because a defence you haven't
-tried to break is just a hope.
+The payloads from these labs became the attack set of the gateway's
+[evaluation](https://github.com/JoHnHacKerScriPT/ai-security-gateway/blob/main/eval/RESULTS.md). Measured before and after I added rules for indirect
+injection (v1.2):
+
+| | v1.1 | v1.2 |
+|---|---|---|
+| Lab payloads from these write-ups blocked | 0 / 6 | **6 / 6** |
+| All evaluation attacks blocked | 3 / 44 | **30 / 44** |
+| Harmless look-alikes wrongly blocked | 2 / 61 | **0 / 61** |
+| Held-out attacks blocked | 0 / 10 | 1 / 10 |
+
+The last row is the honest one: pattern rules catch injections that look like
+injections, not calm ones. Each write-up's *"How my AI Security Gateway relates"*
+section says what the gateway stops and what it doesn't — because a defence you
+haven't tried to break is just a hope.
 
 ## 🎯 Scope & ethics
 

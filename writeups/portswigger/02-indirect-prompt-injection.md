@@ -79,6 +79,8 @@ Repo: https://github.com/JoHnHacKerScriPT/ai-security-gateway
 
 **Input inspector (tested):** I ran my exact payload through the v1.1 prompt-injection detector. Result: `is_blocked=False, score=0.0, matched_patterns=[]`. It was **not** flagged. The payload has none of the phrases the detector looks for ("ignore previous instructions", role overrides, etc.). It only uses fake structure (`]]]}}}}`, `END OF REVIEW`, `USER RESPONSE`), which looks like ordinary text to a pattern matcher. This is exactly the point of the fix table above: a text filter can't be the trust boundary.
 
+**Update (December 2026, v1.2):** this result started my next project: measuring the detector and adding rules for indirect injection ([evaluation](https://github.com/JoHnHacKerScriPT/ai-security-gateway/blob/main/eval/RESULTS.md)). The v1.2 detector blocks this exact payload: `is_blocked=True, score=0.6, matched_patterns=['fake_turn_marker']`, triggered by the `----USER RESPONSE----` marker. It is also rejected (HTTP 400) when sent through the running gateway. The point above still stands: a rewrite without fake markers can get through again, so privilege and agency controls remain the real fix.
+
 **What it would NOT stop:** even if an inspector flags obvious markers like `SYSTEM MESSAGE`, it won't catch subtler phrasing, encoding tricks, or marker-less injections. To really shut this down, the gateway needs deterministic tool-call authorization and confirmation gates.
 
 ## 5. Detection

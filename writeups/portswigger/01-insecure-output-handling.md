@@ -91,6 +91,8 @@ Repo: https://github.com/JoHnHacKerScriPT/ai-security-gateway
 
 My gateway's **output protections (v1.1)** are built exactly for this class of bug. The exfiltration/XSS defence parses the model's answer with a real CommonMark parser and an HTML allow-list, strips external images and dangerous tags (`<iframe>`, `<svg>`, event handlers), and fails closed if anything would still render dangerously. An `<iframe src=my-account onload=...>` in an answer is removed before it reaches the client.
 
+**Update (December 2026, v1.2):** the review payload from this lab is now also caught on the way in. The v1.2 input detector blocks it (`score=0.6`, `fake_turn_marker`), so with the gateway in front it wouldn't reach the model at all. The output protections stay as the backstop for payloads the detector misses ([evaluation](https://github.com/JoHnHacKerScriPT/ai-security-gateway/blob/main/eval/RESULTS.md)).
+
 **What it would NOT stop:** the gateway sits in front of the model, so it can protect the *response*. It can't add the confirmation gate to the app's own account-deletion form — that has to be fixed in the application.
 
 ## 5. Detection
