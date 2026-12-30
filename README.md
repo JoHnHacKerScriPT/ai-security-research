@@ -43,6 +43,11 @@ One write-up, four attacks on the same assumption: **an MCP client trusts what t
 | 5 · 🟠 Medium | [Tool Shadowing](writeups/dvmcp/breaking-the-mcp-trust-model.md#challenge-5-tool-shadowing) | Look-alike tools that hijack **tool selection** |
 | 7 · 🟠 Medium | [Token Theft](writeups/dvmcp/breaking-the-mcp-trust-model.md#challenge-7-token-theft) | Secrets in logs and debug output → admin credentials → admin token |
 
+### Measuring my own defence: AI Security Gateway detector
+
+Attacking labs is half the work. Here I turned the payloads from the labs above against my own gateway's prompt-injection detector, measured it, improved it and measured again: **3/44 → 30/44** attacks blocked with **0/61** false positives, and an honest **1/10** on attacks kept out of the tuning.
+→ [Read the write-up](writeups/gateway/measuring-my-own-detector.md)
+
 ## 🔍 A taste of the work
 
 <table>
